@@ -1,0 +1,23 @@
+body {
+  background-color: #f2f5ee;
+  color: #333333;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  margin: 30px;
+}
+h1 { color: #355b3a; text-align: center; }
+h2 { color: #355b3a; }
+.intro, .footer { text-align: center; }
+.menu { margin: 20px auto; padding: 12px; background-color: #dce8d6; text-align: center; }
+.menu a { margin: 10px; color: #29452d; }
+.content { width: 80%; margin: 20px auto; padding: 18px; border: 1px solid #b8c8b3; background-color: white; }
+.lesson-part { margin: 18px 0; }
+.lesson-part h3 { color: #355b3a; }
+.lesson-part li { margin: 6px 0; }
+code { color: #395e3d; background-color: #f2f5ee; }
+.symbol-note { padding: 10px; background-color: #f2f5ee; }
+.question { margin: 20px 0; padding: 14px; border: 1px solid #cccccc; }
+.question h3 { margin-top: 0; }
+.question label { display: block; margin: 8px 0; }
+.answer-result { color: #355b3a; font-weight: bold; }
+button { padding: 8px 14px; color: white; background-color: #355b3a; border: 0; }
+.footer { color: #666666; }
