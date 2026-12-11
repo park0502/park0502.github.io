@@ -3,8 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <title>park jaehean</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <style>
+body {
+  background-color: #f2f5ee;
+  color: #333333;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  margin: 30px;
+}
+h1 { color: #355b3a; text-align: center; }
+h2 { color: #355b3a; }
+.intro, .footer { text-align: center; }
+.menu { margin: 20px auto; padding: 12px; background-color: #dce8d6; text-align: center; }
+.menu a { margin: 10px; color: #29452d; }
+.content { width: 80%; margin: 20px auto; padding: 18px; border: 1px solid #b8c8b3; background-color: white; }
+.lesson-part { margin: 18px 0; }
+.lesson-part h3 { color: #355b3a; }
+.lesson-part li { margin: 6px 0; }
+code { color: #395e3d; background-color: #f2f5ee; }
+.symbol-note { padding: 10px; background-color: #f2f5ee; }
+.question { margin: 20px 0; padding: 14px; border: 1px solid #cccccc; }
+.question h3 { margin-top: 0; }
+.question label { display: block; margin: 8px 0; }
+.answer-result { color: #355b3a; font-weight: bold; }
+button { padding: 8px 14px; color: white; background-color: #355b3a; border: 0; border-radius: 0; }
+.footer { color: #666666; }
+
+</style>
 </head>
 <body>
   <h1>개인 웹사이트</h1>
@@ -71,8 +95,6 @@
         <li><code>font-size</code>, <code>font-family</code>, <code>font-weight</code>, <code>text-align</code> - 글자 모양</li>
         <li><code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>, <code>border</code> - 크기와 여백</li>
         <li><code>display</code>, <code>position</code>, <code>overflow</code> - 배치와 넘치는 내용</li>
-        <li><code>display: flex</code>, <code>justify-content</code>, <code>align-items</code>, <code>gap</code> - Flexbox 배치</li>
-        <li><code>display: grid</code>, <code>grid-template-columns</code> - Grid 배치</li>
         <li><code>border-radius</code>, <code>box-shadow</code>, <code>opacity</code>, <code>transition</code>, <code>transform</code> - 모양과 변화</li>
         <li><code>@media</code> - 화면 크기에 따라 CSS 바꾸기</li>
       </ul>
@@ -87,9 +109,9 @@
         <li><code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code> - 비교 연산자</li>
         <li><code>&amp;&amp;</code>, <code>||</code>, <code>!</code> - 논리 연산자</li>
         <li><code>if</code>, <code>else</code>, <code>switch</code> - 조건에 따라 실행하기</li>
-        <li><code>for</code>, <code>while</code>, <code>for...of</code>, <code>forEach</code> - 반복하기</li>
+        <li><code>for</code>, <code>while</code> - 반복하기</li>
         <li><code>function</code>, 매개변수, <code>return</code> - 함수 만들기와 결과 돌려주기</li>
-        <li><code>=&gt;</code> - 화살표 함수, <code>[]</code> - 배열</li>
+        <li><code>[]</code> - 배열</li>
       </ul>
     </div>
 
@@ -97,7 +119,7 @@
       <h3>6. JavaScript DOM과 이벤트</h3>
       <ul>
         <li><code>document.querySelector()</code>, <code>document.querySelectorAll()</code> - HTML 요소 찾기</li>
-        <li><code>textContent</code> - 요소의 글자 읽기와 바꾸기</li>
+        <li><code>innerHTML</code> - 요소의 글자 읽기와 바꾸기</li>
         <li><code>value</code> - 입력칸의 값 읽기와 바꾸기</li>
         <li><code>addEventListener()</code> - 클릭이나 입력 이벤트 기다리기</li>
         <li><code>classList.add()</code>, <code>remove()</code>, <code>toggle()</code> - class 바꾸기</li>
@@ -120,41 +142,94 @@
 
   <div class="content" id="quiz">
     <h2>배운 내용 퀴즈</h2>
-    <p>각 문제에서 정답 하나를 고른 뒤 확인 버튼을 눌러 보세요.</p>
+    <p>각 문제에서 보기 1~4번 중 하나를 고른 뒤, 해당 문제의 정답 확인 버튼을 눌러 보세요.</p>
     <div class="question">
       <h3>1. &lt;h1&gt;, &lt;h2&gt;, &lt;h3&gt;에서 숫자가 커질수록 어떻게 되나요?</h3>
-      <label><input type="radio" name="q1" value="a"> 제목이 더 중요해지고 글자가 커집니다.</label>
-      <label><input type="radio" name="q1" value="b"> 제목 단계가 낮아지고 기본 글자 크기는 작아집니다.</label>
-      <label><input type="radio" name="q1" value="c"> 목록으로 바뀝니다.</label>
-      <label><input type="radio" name="q1" value="d"> 링크가 됩니다.</label>
+      <label><input type="radio" name="q1" value="1"> 1. 제목이 더 중요해지고 글자가 커집니다.</label>
+      <label><input type="radio" name="q1" value="2"> 2. 제목 단계가 낮아지고 기본 글자 크기는 작아집니다.</label>
+      <label><input type="radio" name="q1" value="3"> 3. 목록으로 바뀝니다.</label>
+      <label><input type="radio" name="q1" value="4"> 4. 링크가 됩니다.</label>
+      <button id="check-1" type="button">1번 정답 확인</button>
       <p class="answer-result" id="result-1"></p>
     </div>
     <div class="question">
       <h3>2. &lt;a&gt; 태그는 무엇을 만들 때 사용하나요?</h3>
-      <label><input type="radio" name="q2" value="a"> 문단</label>
-      <label><input type="radio" name="q2" value="b"> 이미지</label>
-      <label><input type="radio" name="q2" value="c"> 링크</label>
-      <label><input type="radio" name="q2" value="d"> 표의 행</label>
+      <label><input type="radio" name="q2" value="1"> 1. 문단</label>
+      <label><input type="radio" name="q2" value="2"> 2. 이미지</label>
+      <label><input type="radio" name="q2" value="3"> 3. 링크</label>
+      <label><input type="radio" name="q2" value="4"> 4. 표의 행</label>
+      <button id="check-2" type="button">2번 정답 확인</button>
       <p class="answer-result" id="result-2"></p>
     </div>
     <div class="question">
       <h3>3. &lt;li&gt; 태그는 목록에서 무엇을 나타내나요?</h3>
-      <label><input type="radio" name="q3" value="a"> 목록의 한 항목</label>
-      <label><input type="radio" name="q3" value="b"> 페이지 제목</label>
-      <label><input type="radio" name="q3" value="c"> 링크 주소</label>
-      <label><input type="radio" name="q3" value="d"> 입력 버튼</label>
+      <label><input type="radio" name="q3" value="1"> 1. 목록의 한 항목</label>
+      <label><input type="radio" name="q3" value="2"> 2. 페이지 제목</label>
+      <label><input type="radio" name="q3" value="3"> 3. 링크 주소</label>
+      <label><input type="radio" name="q3" value="4"> 4. 입력 버튼</label>
+      <button id="check-3" type="button">3번 정답 확인</button>
       <p class="answer-result" id="result-3"></p>
     </div>
     <div class="question">
       <h3>4. JavaScript에서 function은 무엇을 만들 때 사용하나요?</h3>
-      <label><input type="radio" name="q4" value="a"> 글자 색</label>
-      <label><input type="radio" name="q4" value="b"> 이미지 파일</label>
-      <label><input type="radio" name="q4" value="c"> 링크 주소</label>
-      <label><input type="radio" name="q4" value="d"> 실행할 코드를 묶은 함수</label>
+      <label><input type="radio" name="q4" value="1"> 1. 글자 색</label>
+      <label><input type="radio" name="q4" value="2"> 2. 이미지 파일</label>
+      <label><input type="radio" name="q4" value="3"> 3. 링크 주소</label>
+      <label><input type="radio" name="q4" value="4"> 4. 실행할 코드를 묶은 함수</label>
+      <button id="check-4" type="button">4번 정답 확인</button>
       <p class="answer-result" id="result-4"></p>
     </div>
-    <button id="check-answers" type="button">정답 확인</button>
   </div>
   <p class="footer">박재현의 웹 수업 과제</p>
+  <script>
+document.querySelector("#check-1").addEventListener("click", function () {
+  const answer = document.querySelector('input[name="q1"]:checked');
+  const result = document.querySelector("#result-1");
+  if (!answer) {
+    result.innerHTML = "보기를 먼저 골라 주세요.";
+  } else if (answer.value === "2") {
+    result.innerHTML = "정답";
+  } else {
+    result.innerHTML = "오답";
+  }
+});
+
+document.querySelector("#check-2").addEventListener("click", function () {
+  const answer = document.querySelector('input[name="q2"]:checked');
+  const result = document.querySelector("#result-2");
+  if (!answer) {
+    result.innerHTML = "보기를 먼저 골라 주세요.";
+  } else if (answer.value === "3") {
+    result.innerHTML = "정답";
+  } else {
+    result.innerHTML = "오답";
+  }
+});
+
+document.querySelector("#check-3").addEventListener("click", function () {
+  const answer = document.querySelector('input[name="q3"]:checked');
+  const result = document.querySelector("#result-3");
+  if (!answer) {
+    result.innerHTML = "보기를 먼저 골라 주세요.";
+  } else if (answer.value === "1") {
+    result.innerHTML = "정답";
+  } else {
+    result.innerHTML = "오답";
+  }
+});
+
+document.querySelector("#check-4").addEventListener("click", function () {
+  const answer = document.querySelector('input[name="q4"]:checked');
+  const result = document.querySelector("#result-4");
+  if (!answer) {
+    result.innerHTML = "보기를 먼저 골라 주세요.";
+  } else if (answer.value === "4") {
+    result.innerHTML = "정답";
+  } else {
+    result.innerHTML = "오답";
+  }
+});
+
+</script>
 </body>
 </html>
